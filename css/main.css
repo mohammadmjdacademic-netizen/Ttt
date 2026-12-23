@@ -1,0 +1,15 @@
+:root{--bg:#f6f7fa;--card:#fff;--ink:#17202e;--mute:#566175;--brand:#1f3a5f;--on:#fff;--accent:#0f766e;--line:#d8dde6;--bad:#b42318;--good:#146c43;--o:#1d5fd1;--e:#b25e00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141b;--card:#1a212c;--ink:#e8ecf2;--mute:#a6b0c0;--brand:#8ab4f8;--on:#0d1420;--accent:#5eead4;--line:#333d4d;--bad:#ff9b91;--good:#7ee2a8;--o:#8ab4f8;--e:#ffbd6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10141b;--card:#1a212c;--ink:#e8ecf2;--mute:#a6b0c0;--brand:#8ab4f8;--on:#0d1420;--accent:#5eead4;--line:#333d4d;--bad:#ff9b91;--good:#7ee2a8;--o:#8ab4f8;--e:#ffbd6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:var(--fs,100%)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;line-height:1.8}
+h1,h2,h3{line-height:1.4;font-family:"Noto Naskh Arabic","Geeza Pro",serif}
+main{max-width:46rem;margin:auto;padding:1rem}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 1rem;background:var(--card);border-bottom:1px solid var(--line)}
+.top a{color:var(--brand);text-decoration:none;padding:.5rem;display:inline-block;min-height:44px}
+.brand{font-weight:700}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#alert{background:var(--bad);color:var(--bg);padding:.5rem 1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
