@@ -1,0 +1,20 @@
+const test = require('node:test'), assert = require('node:assert');
+const D = require('../js/distributions.js'), S = require('../js/statistics.js'), R = require('./reference.json');
+const near = (a, b, rel = 1e-9) => assert.ok(Math.abs(a - b) <= rel * Math.abs(b) + 1e-14, `${a} != ${b}`);
+test('القيم الحرجة مقابل SciPy', () => R.crit.forEach(([a, d, v]) => near(D.criticalValue(a, d), v)));
+test('P-value مقابل SciPy', () => R.p.forEach(([x, d, v]) => near(D.pValue(x, d), v, 1e-8)));
+test('حسن المطابقة', () => { const r = S.goodnessOfFit(R.gof.obs);
+  near(r.chi2, R.gof.chi2); near(r.p, R.gof.p); assert.equal(r.df, 3); near(S.sum(r.expected), 80); assert.ok(r.reject); });
+test('الاستقلالية', () => { const r = S.independence(R.ind.table);
+  near(r.chi2, R.ind.chi2); near(r.p, R.ind.p); assert.equal(r.df, R.ind.df);
+  r.expected.forEach((row, i) => row.forEach((e, j) => near(e, R.ind.expected[i][j]))); });
+test('df مع معلمة مقدرة', () => assert.equal(S.goodnessOfFit([10, 20, 30, 40], { estimated: 1 }).df, 2));
+test('القرار الجدولي يطابق قرار P', () => { for (let a = 5; a <= 35; a++) { const r = S.goodnessOfFit([a, 40 - a]); assert.equal(r.reject, r.p < r.alpha); } });
+test('مدخلات غير صالحة', () => {
+  [[[0, 0]], [[-1, 5]], [[1.5, 2]], [[5]], [[NaN, 2]], [['3', 2]]].forEach(a => assert.throws(() => S.goodnessOfFit(...a), RangeError));
+  assert.throws(() => S.goodnessOfFit([5, 5], { props: [1, 0] }), RangeError);
+  assert.throws(() => S.independence([[0, 0], [2, 3]]), RangeError);
+  assert.throws(() => S.independence([[1, 2], [3]]), RangeError);
+  assert.throws(() => S.contribution(1, 0), RangeError);
+});
+test('تنبيه التكرارات الصغيرة', () => assert.equal(S.goodnessOfFit([2, 3, 1]).conditions.ok, false));
